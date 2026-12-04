@@ -954,7 +954,7 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.
 $('reflist').innerHTML=Object.keys(REFS).map(k=>`<li>${REFS[k][1]?`<a href="${esc(REFS[k][1])}" target="_blank" rel="noopener">${esc(REFS[k][0])}</a>`:esc(REFS[k][0])}</li>`).join('');
 const tvSet=on=>{document.body.classList.toggle('tv',on);$('tv').textContent=on?'TV 모드 끄기':'TV 모드';insKey='';draw()};
 $('tv').onclick=()=>{const on=!document.body.classList.contains('tv');tvSet(on);try{on?document.documentElement.requestFullscreen?.().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}};
-if(location.hash==='#tv')tvSet(true);
+if(location.hash==='#tv'||/[?&]tv\b/.test(location.search))tvSet(true);
 const ro=new ResizeObserver(()=>draw());ro.observe(fig);
 syncDial();presets();setY(st.y);
 fetch('land.json').then(r=>r.json()).then(t=>{land=topojson.feature(t,t.objects.land);$('load').remove();draw()}).catch(()=>{$('load').textContent='지도 데이터를 불러오지 못했습니다'});
